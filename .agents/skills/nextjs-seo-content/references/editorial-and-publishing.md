@@ -20,7 +20,7 @@ Google's advice is to write non-commodity content made for people, and content m
 ## Architecture
 
 - Map article to topic to related article to relevant product or service, with descriptive anchors. A search box or infinite scroll alone does not make articles discoverable.
-- Archives paginate on real URLs (`/blog/page/2` or `?page=2`) with a self-canonical and sequential links. Google ignores `rel=next` and `rel=prev`. [doc]
+- Archives paginate on real URLs (`/blog/page/2` or `?page=2`) with a self-canonical and sequential links. Google ignores `rel=next` and `rel=prev`, which Next's `pagination` metadata field emits, so the field is optional. [doc]
 - Author pages (`/authors/[id]` per locale) carry a real bio and the author's posts, use `ProfilePage`, and link from every byline.
 
 ### Index or noindex

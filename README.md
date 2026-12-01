@@ -156,7 +156,7 @@ This repository ships eight skills in `.agents/skills/`: one for next-intl and s
 
 ### next-intl-i18n
 
-Locale routing, request config, messages, formatting, RTL and CJK layout, and localized content, checked against next-intl 4.14 and Next.js 16.3.
+Locale routing, request config, messages, formatting, RTL and CJK layout, and localized content, checked against next-intl 4.16 and Next.js 16.4.
 
 | Playbook | Covers |
 | --- | --- |
@@ -589,7 +589,7 @@ bun run typecheck  # Run the TypeScript compiler without emitting
 bun run check  # ESLint, types, locale registry and message parity, and skills structure
 ```
 
-GitHub Actions runs lint, the typecheck, `bun run i18n:check`, `bun run skills:check`, the build, and `node .agents/skills/nextjs-seo-technical/scripts/verify-seo.mjs` against the production build on every push and pull request. A second workflow opens a monthly issue listing skill references whose sources are older than 90 days and any drift from the latest `next` and `next-intl`. In a fork, set `NEXT_PUBLIC_SITE_URL` in `.github/workflows/ci.yml` to your own HTTPS origin.
+GitHub Actions runs lint, the typecheck, `bun run i18n:check`, `bun run skills:check`, the build, and `node .agents/skills/nextjs-seo-technical/scripts/verify-seo.mjs` against the production build on every push and pull request. A second workflow opens a monthly issue listing skill references whose sources are older than 90 days and any minor or major release of `next` or `next-intl` newer than the versions the skills were checked against. In a fork, set `NEXT_PUBLIC_SITE_URL` in `.github/workflows/ci.yml` to your own HTTPS origin.
 
 ---
 

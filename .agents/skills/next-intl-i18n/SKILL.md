@@ -9,6 +9,8 @@ Five things must agree for every locale: the URL, the rendered language (`lang` 
 
 Both libraries move fast, and each reference dates its sources. Read the installed version in `package.json` before applying an example.
 
+Checked against next-intl 4.16 and Next.js 16.4.
+
 ## Recon
 
 Always read `package.json` (`next` and `next-intl` versions) and the nearest `AGENTS.md`. Then read by task.

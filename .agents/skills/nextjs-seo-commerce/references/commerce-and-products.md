@@ -37,7 +37,7 @@ Product with variants
 └── Each variant has its own URL → index each with demand; self-canonical; repeat the ProductGroup on each page
 Category
 ├── Page 1 → index
-├── Page N → index, self-canonical (never canonical to page 1), sequential <a href>, no rel=next/prev
+├── Page N → index, self-canonical (never canonical to page 1), sequential <a href>, no rel=next/prev (leave Next's `pagination` metadata unset)
 └── Empty → 404
 Facet or filter
 ├── One value with real demand, stable non-empty results, unique title and copy → static path (/shoes/nike/), self-canonical, sitemap
