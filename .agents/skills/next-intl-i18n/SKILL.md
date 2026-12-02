@@ -9,6 +9,8 @@ Five things must agree for every locale: the URL, the rendered language (`lang` 
 
 Both libraries move fast, and each reference dates its sources. Read the installed version in `package.json` before applying an example.
 
+Checked against next-intl 4.16 and Next.js 16.4.
+
 ## Recon
 
 Always read `package.json` (`next` and `next-intl` versions) and the nearest `AGENTS.md`. Then read by task.
@@ -26,10 +28,10 @@ If the config already does what the user asks, the fault is the deployment or a 
 
 | API path | Signals | Locale reaches server code through |
 | --- | --- | --- |
-| Root params | Next >= 16.3 and `[locale]` hosts `<html>` | `next/root-params`, automatic inside `getTranslations` |
+| Root params (current, this template) | Next >= 16.3 and `[locale]` hosts `<html>` | `next/root-params`, automatic inside `getTranslations` |
 | Legacy | `requestLocale` in `request.ts`, `setRequestLocale` in pages | Explicit `setRequestLocale(locale)` before any next-intl call |
 
-`requestLocale` and `setRequestLocale` are deprecated since next-intl 4.13.6 and 4.13.5. They still work. On an installed version older than 4.13.5 the deprecation does not apply yet, and the legacy path is simply current. Migrate one only when the task says so, and follow the migration steps in [architecture](references/architecture-and-rendering.md#migrate-to-root-params).
+Write new code for root params, and make it safe under Cache Components even where the flag is off, because Next.js 16.4 recommends that model for every app. The rules are in [architecture](references/architecture-and-rendering.md#cache-components). `requestLocale` and `setRequestLocale` are deprecated since next-intl 4.13.6 and 4.13.5. They still work. On an installed version older than 4.13.5 the deprecation does not apply yet, and the legacy path is simply current. Migrate one only when the task says so, and follow the migration steps in [architecture](references/architecture-and-rendering.md#migrate-to-root-params).
 
 ## Read next
 

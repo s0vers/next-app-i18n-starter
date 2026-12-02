@@ -20,7 +20,7 @@ Google's advice is to write non-commodity content made for people, and content m
 ## Architecture
 
 - Map article to topic to related article to relevant product or service, with descriptive anchors. A search box or infinite scroll alone does not make articles discoverable.
-- Archives paginate on real URLs (`/blog/page/2` or `?page=2`) with a self-canonical and sequential links. Google ignores `rel=next` and `rel=prev`. [doc]
+- Archives paginate on real URLs (`/blog/page/2` or `?page=2`) with a self-canonical and sequential links. Google ignores `rel=next` and `rel=prev`, which Next's `pagination` metadata field emits, so the field is optional. [doc]
 - Author pages (`/authors/[id]` per locale) carry a real bio and the author's posts, use `ProfilePage`, and link from every byline.
 
 ### Index or noindex
@@ -42,12 +42,12 @@ Google's advice is to write non-commodity content made for people, and content m
 - Byline linked to an author page. Disclose automation or AI use and the review process where readers would expect it. Google frames this as Who, How, and Why. [doc]
 - `Article` or `BlogPosting` JSON-LD from the same data as the visible byline and dates.
 - Dates: visible date plus `datePublished` and `dateModified` in ISO 8601 with a time zone. Change `dateModified` and sitemap `lastmod` only after a substantive change. Timestamp-only edits earn nothing. [doc, practice]
-- Sensitive topics (health, money, safety) get named expert review. Google's rater guidelines treat unreviewed AI content on these as lowest quality. [practice]
-- Google Discover wants a large image (1200 px wide or more, `max-image-preview:large`), no clickbait, and topic-level expertise. The February 2026 Discover update favored local publishers. [doc, medium confidence]
+- Sensitive topics (health, money, safety) get named expert review. Google holds these topics to higher standards of trust. [doc]
+- Google Discover wants a large image (1200 px wide or more, 16:9, `max-image-preview:large`), no clickbait, and topic-level expertise. The February 2026 Discover update favored local publishers. [doc, medium confidence]
 
 ## News is a separate branch
 
-Add news infrastructure only for timely original reporting. A news sitemap lists articles from the last 2 days, at most 1,000, with a publication name that matches Google News. Publisher Center is optional, and structured data is not needed for Top stories. [doc] Never add a news sitemap to a marketing blog.
+Add news infrastructure only for timely original reporting. A news sitemap lists articles from the last 2 days, at most 1,000, with a publication name that matches Google News. Publisher Center is optional because publishers are considered automatically, and structured data is not needed for Top stories. [doc] Never add a news sitemap to a marketing blog.
 
 ## Syndication
 
@@ -75,7 +75,7 @@ Use the field names from localized content (`next-intl-i18n`) so both skills des
 - One RSS or Atom feed per locale from a Route Handler, advertised with `alternates.types` in metadata. Feeds are optional for Google.
 - `opengraph-image.tsx` with `next/og`: flexbox only, a 500 KB cap including fonts, and a font that covers the locale's script, or text renders as boxes.
 - Draft Mode: validate a secret before `draft.enable()`, redirect to a slug from the CMS, and set `noindex` when draft mode is on.
-- `generateMetadata` may stream after the initial HTML for some bots. Keep title and canonical in the initial response.
+- `generateMetadata` may stream after the initial HTML for browsers and DOM-capable crawlers. Only bots matched by `htmlLimitedBots` wait for it in `<head>`. Keep title and canonical in the initial response, through static metadata or `htmlLimitedBots`.
 
 ## Refresh procedure
 
@@ -91,4 +91,4 @@ Use the field names from localized content (`next-intl-i18n`) so both skills des
 
 Inspect one article, one archive page, one older paginated page, one author page, and each affected locale equivalent. Confirm rendered content, byline, dates, canonical, alternates, sitemap `lastmod`, JSON-LD against visible text, an inbound internal link, and no `noindex` left from preview. Report code-verified separately from live-indexed.
 
-Sources, checked 2026-09-30: [helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content), [Article](https://developers.google.com/search/docs/appearance/structured-data/article), [publication dates](https://developers.google.com/search/docs/appearance/publication-dates), [Discover](https://developers.google.com/search/docs/appearance/google-discover), [news sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap), [canonicalization troubleshooting](https://developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting), [core updates](https://developers.google.com/search/docs/appearance/core-updates), [spam policies](https://developers.google.com/search/docs/essentials/spam-policies), [Next.js draft mode](https://nextjs.org/docs/app/guides/draft-mode), [Ahrefs content refresh](https://ahrefs.com/blog/content-refresh/).
+Sources, checked 2026-12-02: [helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content), [Article](https://developers.google.com/search/docs/appearance/structured-data/article), [publication dates](https://developers.google.com/search/docs/appearance/publication-dates), [Discover](https://developers.google.com/search/docs/appearance/google-discover), [news sitemap](https://developers.google.com/search/docs/crawling-indexing/sitemaps/news-sitemap), [Google News inclusion](https://support.google.com/news/publisher-center/answer/9607025), [canonicalization troubleshooting](https://developers.google.com/search/docs/crawling-indexing/canonicalization-troubleshooting), [core updates](https://developers.google.com/search/docs/appearance/core-updates), [spam policies](https://developers.google.com/search/docs/essentials/spam-policies), [Next.js draft mode](https://nextjs.org/docs/app/guides/draft-mode), [Ahrefs content refresh](https://ahrefs.com/blog/content-refresh/).

@@ -29,7 +29,7 @@ What is the page?
 └── Anything else → check the gallery; if absent, skip
 ```
 
-## Status as of 2026-09-30
+## Status as of 2026-12-02
 
 | Type | Status | Add when |
 | --- | --- | --- |
@@ -47,13 +47,14 @@ What is the page?
 | Dataset | Dataset Search only | Downloadable datasets with a license |
 | Speakable | Beta, US English publishers | Skip elsewhere |
 | Vacation rental | Partner only | Skip |
+| Book actions | Supported through a data feed, limited to book providers with a wide selection | Skip unless Google accepts the feed |
 | FAQPage | Rich result removed 7 May 2026. Markup is valid and earns nothing in Google. | Skip for Google |
 | HowTo, Sitelinks searchbox | Removed in 2023 and 2024 | Skip |
-| Course info, Claim review, Estimated salary, Learning video, Special announcement, Vehicle listing, Book actions, Practice problem | Deprecated 2025 and 2026 | Skip |
+| Course info, Claim review, Estimated salary, Learning video, Special announcement, Vehicle listing, Practice problem | Deprecated 2025 and 2026 | Skip |
 
 ## Product and Offer fields
 
-R is required for the feature, Rec is recommended. Source: Google product docs, checked 2026-09-30.
+R is required for the feature, Rec is recommended. Source: Google product docs, checked 2026-12-02.
 
 | Field | Snippet (no purchase) | Merchant listing (purchase) |
 | --- | --- | --- |
@@ -69,6 +70,7 @@ R is required for the feature, Rec is recommended. Source: Google product docs, 
 | `shippingDetails`, `hasMerchantReturnPolicy` | | Rec, prefer `Organization` level |
 | `priceSpecification.priceType` StrikethroughPrice, `validForMemberTier` | | Rec for sale and member pricing |
 | `category` (Text or CategoryCode) | | Rec |
+| `hasAdultConsideration` | | R for adult-oriented products under Google's policy |
 | `AggregateOffer`: `lowPrice`, `priceCurrency` R; `highPrice`, `offerCount` Rec | multi-seller pages | |
 
 `ProductGroup` needs `name` and a `productGroupID` (each variant repeats it as `inProductGroupWithID`). Add `variesBy` with full schema.org URLs and `hasVariant`. Each variant needs a unique ID. `ProductGroup` is not itself for sale, so its properties do not inherit.

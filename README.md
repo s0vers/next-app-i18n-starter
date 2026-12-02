@@ -156,7 +156,7 @@ This repository ships eight skills in `.agents/skills/`: one for next-intl and s
 
 ### next-intl-i18n
 
-Locale routing, request config, messages, formatting, RTL and CJK layout, and localized content, checked against next-intl 4.14 and Next.js 16.3.
+Locale routing, request config, messages, formatting, RTL and CJK layout, and localized content, checked against next-intl 4.16 and Next.js 16.4.
 
 | Playbook | Covers |
 | --- | --- |
@@ -199,7 +199,7 @@ For a production build served locally, add `--origin https://your-domain.example
 
 ### Using the skills
 
-In a clone of this repository, the instruction map in [AGENTS.md](AGENTS.md) points agents at the right skill. In your own project, install them with `npx skills add s0vers/next-app-i18n-starter`, which copies each skill into the folder your agent reads (Claude Code reads `.claude/skills`, and does not scan `.agents/skills` by itself). The skills are independent. Install only the ones you use, for example `npx skills add s0vers/next-app-i18n-starter --skill nextjs-seo-technical`, and each still works on its own. Otherwise, read the relevant `SKILL.md` and only the playbooks the task needs. Start with [AGENTS.md](AGENTS.md) for repository conventions. Each skill has an `evals/evals.json` with behavior prompts and assertions, plus at least eight should-trigger and eight near-miss prompts for testing its description. `bun run skills:check` enforces the minimum. Platform rules change, so recheck the owning platform's documentation for anything the playbooks date more than 90 days back.
+In a clone of this repository, the instruction map in [AGENTS.md](AGENTS.md) points agents at the right skill. In your own project, install them with `npx skills add s0vers/next-app-i18n-starter`, which copies each skill into the folder your agent reads (Claude Code reads `.claude/skills`, and does not scan `.agents/skills` by itself). The skills are independent. Install only the ones you use, for example `npx skills add s0vers/next-app-i18n-starter --skill nextjs-seo-technical`, and each still works on its own. Otherwise, read the relevant `SKILL.md` and only the playbooks the task needs. Start with [AGENTS.md](AGENTS.md) for repository conventions. Each skill has an `evals/evals.json` with behavior prompts and assertions, plus at least eight should-trigger and eight near-miss prompts for testing its description. `bun run skills:check` enforces the minimum, and `bun run skills:eval` sends the trigger prompts to a signed-in `claude` CLI and reports which ones loaded the skill (see [CONTRIBUTING.md](CONTRIBUTING.md)). Platform rules change, so recheck the owning platform's documentation for anything the playbooks date more than 90 days back.
 
 ---
 
@@ -589,7 +589,7 @@ bun run typecheck  # Run the TypeScript compiler without emitting
 bun run check  # ESLint, types, locale registry and message parity, and skills structure
 ```
 
-GitHub Actions runs lint, the typecheck, `bun run i18n:check`, `bun run skills:check`, the build, and `node .agents/skills/nextjs-seo-technical/scripts/verify-seo.mjs` against the production build on every push and pull request. A second workflow opens a monthly issue listing skill references whose sources are older than 90 days and any drift from the latest `next` and `next-intl`. In a fork, set `NEXT_PUBLIC_SITE_URL` in `.github/workflows/ci.yml` to your own HTTPS origin.
+GitHub Actions runs lint, the typecheck, `bun run i18n:check`, `bun run skills:check`, the build, and `node .agents/skills/nextjs-seo-technical/scripts/verify-seo.mjs` against the production build on every push and pull request. A second workflow opens a monthly issue listing skill references whose sources are older than 90 days and any minor or major release of `next` or `next-intl` newer than the versions the skills were checked against. In a fork, set `NEXT_PUBLIC_SITE_URL` in `.github/workflows/ci.yml` to your own HTTPS origin.
 
 ---
 

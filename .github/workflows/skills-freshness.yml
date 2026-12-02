@@ -1,9 +1,9 @@
 name: Skill freshness
 
 # Once a month, list the skill references whose sources are older than 90 days
-# and any drift between the pinned next and next-intl versions and the latest
-# releases. Opens or updates one issue. Budget: a review of that issue, not a
-# rewrite of the skills.
+# and any minor or major release of next or next-intl newer than the version the
+# skills were checked against. Patch releases are left to Dependabot. Opens or
+# updates one issue. Budget: a review of that issue, not a rewrite of the skills.
 
 on:
   schedule:
