@@ -38,6 +38,7 @@ Every line is a check with an observable result. Tick nothing without running it
 
 - The real HTTPS origin is set. Metadata base, canonicals, Open Graph URLs, sitemap, and the `robots.txt` sitemap line use it.
 - Staging authentication, `noindex`, and crawl blocks are gone from production and stay on staging.
+- CDN and firewall bot rules let verified crawlers through. A challenge page makes Google back off, and pages drop out. [doc]
 - Representative routes in every locale return 200 with the intended locale URL and no accidental redirect.
 - Canonicals, reciprocal alternates, sitemap, robots, structured data, and social previews validate.
 - The property is verified in Search Console and Bing, the sitemap is submitted, and warnings and exclusions are recorded.
@@ -59,7 +60,7 @@ Old URL → closest equivalent new URL
 3. Test the new site before launch. Prepare redirects and confirm staging restrictions will lift.
 4. Use server-side permanent redirects. No chains, no loops.
 5. Update internal links, canonicals, alternates, structured-data URLs, and sitemap entries to the new URLs.
-6. Launch. Test a sample of mappings and new canonical pages. Submit the new sitemap. Use the change-of-address tool when it applies. [doc]
+6. Launch. Test a sample of mappings and new canonical pages. Submit the new sitemap. Use the change-of-address tool when it applies. For a domain move, submit it for every verified variant of the old domain, including www, non-www, and subdomains, so every variant moves. [doc]
 7. Monitor crawl errors, redirects, indexing, traffic, and conversions by old and new URL sets. Keep redirects for at least a year. [doc]
 
 Do not promise a recovery date. Recrawling runs on the search engine's schedule, and performance moves during a migration.
@@ -70,4 +71,4 @@ Adding: treat it as a launch for that locale. Run the launch gate on that locale
 
 Removing: 301 every URL to the closest equivalent in the default locale, remove the locale from alternates and the sitemap of every remaining page, then delete routes. A removed locale that still returns 200 competes with the pages that replaced it.
 
-Sources, checked 2026-09-30: [Search Console](https://search.google.com/search-console/about), [URL Inspection](https://support.google.com/webmasters/answer/9012289), [site moves with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes), [redirects](https://developers.google.com/search/docs/crawling-indexing/301-redirects), [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [Core Web Vitals](https://web.dev/articles/vitals).
+Sources, checked 2026-12-02: [Search Console](https://search.google.com/search-console/about), [URL Inspection](https://support.google.com/webmasters/answer/9012289), [site moves with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes), [redirects](https://developers.google.com/search/docs/crawling-indexing/301-redirects), [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [Core Web Vitals](https://web.dev/articles/vitals), [CDN and crawling](https://developers.google.com/search/blog/2026/11/crawling-cdn).

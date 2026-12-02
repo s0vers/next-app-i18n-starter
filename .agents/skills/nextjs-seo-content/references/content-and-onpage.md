@@ -18,7 +18,7 @@ Keyword numbers from tools are estimates. Label them as estimates, and never inv
 
 | Element | Rule | Why |
 | --- | --- | --- |
-| Title | Unique, names the main subject, matches the visible heading | Google rewrites titles that are inaccurate, stale, or stuffed [doc] |
+| Title | Unique, names the main subject, matches the visible heading | Google rewrites titles that are inaccurate, obsolete, half-empty, or repeated across pages [doc] |
 | Description | Summarizes this page for a person deciding to click | It is a snippet suggestion, and Google may use page text instead [doc] |
 | Headings | One main heading. Section headings describe what follows. | Readers, screen readers, and crawlers scan them |
 | Links | Ordinary `<a href>` with descriptive anchors. Never "click here". | Crawlers follow only anchors with an `href` [doc] |
@@ -41,7 +41,7 @@ Translate and review the whole page body for the audience, and the metadata with
 
 ## Do not scale thin pages
 
-Avoid these patterns. Google's spam updates in August and September 2026 targeted scaled programmatic content, and each pattern below has been flagged by practitioners. [practice]
+Avoid these patterns. Google's spam policies name many generated pages without added value as scaled content abuse. [doc] Each pattern below has been flagged by practitioners. [practice]
 
 | Pattern | Why it fails |
 | --- | --- |
@@ -57,7 +57,7 @@ An FAQ block earns no rich result (see structured data (`nextjs-seo-structured-d
 
 ## AI-assisted drafting
 
-Draft with AI only when a person adds expertise, verifies every factual claim, and takes responsibility for the result. Disclose AI use where readers would expect it. Check the current spam policies before publishing at scale. [doc]
+Draft with AI only when a person adds expertise, verifies every factual claim, and takes responsibility for the result. Review the AI-written title, description, structured data, and alt text too, because Google asks for all of it to be fact-checked before publishing. Disclose AI use where readers would expect it. Check the current spam policies before publishing at scale. [doc]
 
 ## Verify
 
@@ -66,4 +66,4 @@ Draft with AI only when a person adds expertise, verifies every factual claim, a
 - Every claim that a reader may check has a source.
 - The page has an inbound link and a sitemap entry.
 
-Sources, checked 2026-09-30: [helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content), [title links](https://developers.google.com/search/docs/appearance/title-link), [snippets](https://developers.google.com/search/docs/appearance/snippet), [crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable), [image SEO](https://developers.google.com/search/docs/appearance/google-images), [spam policies](https://developers.google.com/search/docs/essentials/spam-policies), [Ahrefs search intent](https://ahrefs.com/blog/search-intent/).
+Sources, checked 2026-12-02: [helpful, reliable content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content), [generative AI content](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content), [title links](https://developers.google.com/search/docs/appearance/title-link), [snippets](https://developers.google.com/search/docs/appearance/snippet), [crawlable links](https://developers.google.com/search/docs/crawling-indexing/links-crawlable), [image SEO](https://developers.google.com/search/docs/appearance/google-images), [spam policies](https://developers.google.com/search/docs/essentials/spam-policies), [Ahrefs search intent](https://ahrefs.com/blog/search-intent/).

@@ -12,7 +12,7 @@ For "my page is missing from Google", ask for the URL Inspection result first: i
 
 Walk the layers top to bottom and stop at the first failure. An early failure makes later work irrelevant.
 
-1. Reachability. Request the URL with no browser session: DNS, TLS, status, redirects, and any authentication or CDN challenge. A robots allow rule cannot make an unreachable page crawlable.
+1. Reachability. Request the URL with no browser session: DNS, TLS, status, redirects, and any authentication or CDN challenge. A robots allow rule cannot make an unreachable page crawlable. A CDN or firewall bot challenge stops Google's crawlers, and its pages drop out of results, so exempt verified crawlers. [doc]
 2. Crawl permission. Read `robots.ts`, static robots files, host and CDN rules, and headers. Robots.txt controls fetching. It does not reliably remove a known URL from results. `noindex` only works if the crawler can fetch the page. Private content needs authentication.
 3. Rendered content. Compare the initial HTML with the rendered page. Title, canonical, primary content, links, and structured data must be present in the initial response or reliably rendered. Google does not render some non-200 pages, and a `noindex` in the original HTML can stop indexing even if script later removes it. [doc]
 4. Index directives. Check `noindex`, `X-Robots-Tag`, canonical, redirects, and duplicate URL variants. One preferred URL must agree across redirects, canonical, internal links, and sitemap. A canonical is a hint. Google can choose another URL. [doc]
@@ -28,11 +28,11 @@ Report the first failing layer, the affected URL set, the evidence, the likely c
 | --- | --- |
 | Page exists | 200 |
 | Moved permanently | 301 or 308 to the closest equivalent. 302 and 307 are weak signals. |
-| Gone | 404 or 410. Google treats them the same. |
+| Gone | 404 or 410. Google indexes them the same. 410 usually gets recrawled less often. |
 | Private | 401 or 403, or authentication. Not `noindex`. |
 | Server error or maintenance | 503 |
 
-A 200 with a "not found" body is a soft 404, and a redirect to an unrelated page reads as one too. In Next.js, `notFound()` returns a true 404 only before streaming begins. After a Suspense boundary or `loading.tsx` starts streaming, the status is already 200. Decide existence before streaming: call the existence check, and `notFound()`, at the top of the page component and at the top of `generateMetadata`, before any Suspense boundary or `loading.tsx`. Or return the status from `proxy`. Confirm with `curl -sI` that a missing item returns 404.
+A 200 with a "not found" body is a soft 404, and a redirect to an unrelated page reads as one too. A 404 for a URL that never existed is normal and needs no fix. Never block removed URLs in robots.txt, because Google must fetch them to see the 404. [doc] In Next.js, `notFound()` returns a true 404 only before streaming begins. After a Suspense boundary or `loading.tsx` starts streaming, the status stays 200 and Next.js only adds a `noindex` tag. Decide existence before streaming: call the existence check, and `notFound()`, at the top of the page component and at the top of `generateMetadata`, before any Suspense boundary or `loading.tsx`. Or return the status from `proxy`. Confirm with `curl -sI` that a missing item returns 404.
 
 ## Next.js checks
 
@@ -40,6 +40,7 @@ A 200 with a "not found" body is a soft 404, and a redirect to an unrelated page
 - `generateMetadata` may stream after the initial UI for bots that run JavaScript. Keep title and canonical in the initial response for crawlers that read HTML only.
 - Set the origin once through `metadataBase` and the validated site config. Canonical, Open Graph URL, sitemap URLs, and redirects agree.
 - Generate `sitemap.ts` and `robots.ts` from the same source as routes and locale URLs. Absolute URLs. Only indexable URLs. `lastModified` from a real content date, never `new Date()`.
+- Past 50,000 URLs or 50 MB, split with `generateSitemaps`, which serves each part at `/sitemap/[id].xml`. List every part in `robots.ts` (`sitemap` takes an array) or in one sitemap index. Google does not support an index that lists another index. [doc]
 - A dynamic route sets its own metadata and body. A child route never inherits the homepage title, canonical, or structured data.
 - JSON-LD follows structured data (`nextjs-seo-structured-data`).
 - Use `next/image` with explicit dimensions and keep image URLs absolute in metadata.
@@ -63,4 +64,4 @@ A 200 with a "not found" body is a soft 404, and a redirect to an unrelated page
 
 Request representative URLs with `curl -sI` and `curl -s`, and read: status, redirects, `Link`, `X-Robots-Tag`, `<title>`, canonical, `<html lang>`, robots meta, JSON-LD. `node .agents/skills/nextjs-seo-technical/scripts/verify-seo.mjs` does this across a sitemap. Then run `bun run lint` after TypeScript edits and `bun run build` after substantive changes.
 
-Sources, checked 2026-09-30: [Search Essentials](https://developers.google.com/search/docs/essentials), [crawling and indexing](https://developers.google.com/search/docs/crawling-indexing), [canonicalization](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls), [redirects](https://developers.google.com/search/docs/crawling-indexing/301-redirects), [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [block indexing](https://developers.google.com/search/docs/crawling-indexing/block-indexing), [HTTP status codes](https://developers.google.com/search/docs/crawling-indexing/http-network-errors), [Next.js Metadata API](https://nextjs.org/docs/app/api-reference/functions/generate-metadata), [Next.js sitemap](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap), [Next.js robots](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots), [Next.js JSON-LD](https://nextjs.org/docs/app/guides/json-ld).
+Sources, checked 2026-12-02: [Search Essentials](https://developers.google.com/search/docs/essentials), [crawling and indexing](https://developers.google.com/search/docs/crawling-indexing), [canonicalization](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls), [redirects](https://developers.google.com/search/docs/crawling-indexing/301-redirects), [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap), [block indexing](https://developers.google.com/search/docs/crawling-indexing/block-indexing), [HTTP status codes](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes), [crawling errors and 404s](https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors), [large sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/large-sitemaps), [CDN and crawling](https://developers.google.com/search/blog/2026/11/crawling-cdn), [Next.js Metadata API](https://nextjs.org/docs/app/api-reference/functions/generate-metadata), [Next.js sitemap](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap), [Next.js robots](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots), [Next.js JSON-LD](https://nextjs.org/docs/app/guides/json-ld).

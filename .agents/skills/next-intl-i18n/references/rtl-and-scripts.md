@@ -5,7 +5,7 @@ Read this for Arabic (RTL), Chinese and Japanese (CJK), and Spanish, and for any
 ## Direction
 
 - `<html dir>` comes from the `dir` field in `localeConfig`, not from a hardcoded language check. Only `ar` is RTL here.
-- Do not derive direction at runtime with `Intl.Locale().getTextInfo()`. Node supports it, and cross-browser support is not verified.
+- Do not derive direction at runtime with `Intl.Locale().getTextInfo()`. It is Baseline only since July 2026, so older browsers lack it, and some shipped it as a `textInfo` property instead.
 - Everything that reads direction (layout, `LanguageSwitcher`, `HomeIndex`, the Base UI `DirectionProvider`) reads the same field. A new hardcoded `=== "ar"` is the usual leak, so search for one before adding an RTL locale.
 
 ## Layout in RTL
@@ -17,7 +17,7 @@ Use logical utilities. They flip with `dir` and need no `rtl:` variant.
 | `ml-4` `mr-4` | `ms-4` `me-4` |
 | `pl-4` `pr-4` | `ps-4` `pe-4` |
 | `text-left` `text-right` | `text-start` `text-end` |
-| `left-0` `right-0` | `start-0` `end-0` |
+| `left-0` `right-0` | `inset-s-0` `inset-e-0` (Tailwind 4.3; older `start-0` `end-0` still compile) |
 | `border-l` `rounded-l` | `border-s` `rounded-s` |
 
 Use `rtl:` only where no logical property exists, mainly flipping directional icons with `rtl:-scale-x-100`. Flip chevrons, back arrows, and progress direction. Never flip logos, checkmarks, or media controls.
@@ -49,7 +49,7 @@ Verified by running `Intl.PluralRules` on Node 24.19.
 | `es` | `one`, `many`, `other` | `many` applies at 1,000,000 ("1 millón de..."). Without a `many` branch ICU falls to `other`. |
 | `zh`, `ja` | `other` | One branch only. Use `=1` when the copy must differ at one. |
 
-Ordinals collapse to `other` in `ar`, `es`, `zh`, and `ja`. English needs `one`, `two`, `few`, `other`.
+Ordinals collapse to `other` in `ar`, `zh`, and `ja`. English needs `one`, `two`, `few`, `other`. The current CLDR chart gives Spanish ordinals a `one` form (1.er, 3.er, 21.er), while Node 24.19 with CLDR 48 still returns `other`. Write `one` and `other` for Spanish ordinals so the copy stays right when ICU updates.
 
 ## Left-to-right Latin locales (German, French, Italian)
 
@@ -69,12 +69,13 @@ No `dir` change, no new plural work (`one` and `other`), and the loaded `latin` 
 
 - Set the correct `lang`. It selects the Han glyph variant and the line-breaking rules, so `ja`, `zh-Hans`, and `zh-Hant` render the same code points differently.
 - `word-break: keep-all` prevents breaks between CJK characters and overflows in `zh` and `ja`, which have no spaces. Leave the default. Use `overflow-wrap: anywhere` for long Latin tokens.
-- `line-break: strict` or `loose` tunes punctuation rules. `text-autospace: normal` is Baseline 2025 and adds spacing between CJK and Latin.
+- `line-break: strict` or `loose` tunes punctuation rules. `text-autospace` is Baseline 2025, and its initial value `normal` already adds spacing between CJK and Latin. Do not set it again. Use `no-autospace` to opt out.
+- `word-break: auto-phrase` avoids breaks inside natural phrases, but MDN marks it experimental. Treat it as an enhancement, never as the only overflow fix.
 - Never apply `text-transform: uppercase` or tracking to CJK or Arabic. Keep `font-synthesis: none`, since synthesized bold and italic distort these scripts.
 
 ## Fonts
 
-`next/font` declares one CSS variable per font. A font imported in the root layout preloads on every route, so keep script-specific fonts behind a per-locale condition or a per-locale subset. Subsets listed in `subsets` preload, and a missing subset with `preload: true` warns.
+`next/font` declares one CSS variable per font. A font imported in the root layout preloads on every route, so keep script-specific fonts behind a per-locale condition or a per-locale subset. Subsets listed in `subsets` preload, and omitting `subsets` while `preload` is true warns.
 
 This template uses system fonts for `ar`, `zh`, and `ja`. That costs no bytes and gives each OS its own glyph shapes. If a web font is adopted, measure its payload per locale in the network panel before merging. Arabic subsets can pass 60 KB, and CJK fonts are larger.
 
@@ -86,4 +87,4 @@ This template uses system fonts for `ar`, `zh`, and `ja`. That costs no bytes an
 - `/ja` and `/zh` show the right glyph variants and wrap without overflow at 320 px.
 - One number, one date, and one list in every locale look native to a fluent reader.
 
-Sources, checked 2026-09-30: [MDN word-break](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/word-break), [MDN text-autospace](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-autospace), [Tailwind margin utilities](https://tailwindcss.com/docs/margin), [Tailwind state variants](https://tailwindcss.com/docs/hover-focus-and-other-states), [next/font](https://nextjs.org/docs/app/api-reference/components/font), [W3C Arabic layout requirements](https://www.w3.org/TR/alreq/), [next-intl translations and RTL](https://next-intl.dev/docs/usage/translations).
+Sources, checked 2026-12-02: [MDN word-break](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/word-break), [MDN text-autospace](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-autospace), [MDN line-break](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/line-break), [MDN getTextInfo](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/getTextInfo), [CLDR plural rules](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html), [Tailwind margin utilities](https://tailwindcss.com/docs/margin), [Tailwind inset utilities](https://tailwindcss.com/docs/top-right-bottom-left), [Tailwind state variants](https://tailwindcss.com/docs/hover-focus-and-other-states), [next/font](https://nextjs.org/docs/app/api-reference/components/font), [W3C Arabic layout requirements](https://www.w3.org/TR/alreq/), [next-intl translations and RTL](https://next-intl.dev/docs/usage/translations).

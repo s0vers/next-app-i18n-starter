@@ -31,3 +31,5 @@ bun run build   # needs NEXT_PUBLIC_SITE_URL set to an HTTPS origin
 ## Skills
 
 The agent skills live in `.agents/skills/`. `bun run skills:check` validates them. The SEO skills share one block of text kept in `.github/shared/seo-shared.md`. Edit that file, then run `node .github/scripts/sync-shared.mjs` to copy it into each skill.
+
+After you change a skill's `description`, run `bun run skills:eval -- --skill <name>`. It sends each should-trigger and near-miss prompt in that skill's `evals/evals.json` to the `claude` CLI, in plan mode in a temporary copy of the repository, and reports which prompts loaded the skill. It needs the CLI signed in, and every prompt is one real session, so a run of all skills is about 130 sessions. Add `--limit 2` for a quick pass. It does not run in CI.
