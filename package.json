@@ -19,14 +19,14 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
+    "@base-ui/react": "^1.10.0",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
-    "lucide-react": "^1.92.0",
-    "next": "^16.5.2",
-    "next-intl": "4.17.3",
+    "lucide-react": "^1.95.0",
+    "next": "^16.5.3",
+    "next-intl": "4.17.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "server-only": "^0.0.1"
@@ -37,7 +37,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.5.2",
+    "eslint-config-next": "^16.5.3",
     "shadcn": "^4.24.1",
     "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.5.0",
