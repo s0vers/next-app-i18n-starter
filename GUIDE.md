@@ -59,6 +59,11 @@ bun install
 4. **Use a wrong code.** Rename the `ja` key in `locales.ts` to `jp` and run the check. It rejects the code, the mismatched tags, and the missing `jp.json`.
 5. **Look at the page source.** Run `bun run dev`, open `/ar`, and view source. Find `<html lang dir>`, the `<link rel="alternate" hreflang>` tags, and the canonical.
 6. **Check search signals.** With the dev server running, run `bun run seo:verify -- --base http://localhost:3000`. Then break the canonical in `createLocalizedMetadata` and run it again.
+7. **Make a translation overflow.** In `dictionary/es.json`, temporarily set `Index.cloneRepository` to `Clonar el repositorio de esta plantilla en tu equipo para empezar un proyecto`. Run `bun run i18n:check`. It passes because the keys still match. With the dev server running, open `/es` at 390 px wide in your browser. The first link below the heading runs off the screen.
+
+   The row can wrap between links, but the text inside each link stays on one line. Try adding `max-w-full h-auto whitespace-normal` to `HERO_LINK` in `src/components/pages/HomeIndex.tsx`. The label should wrap inside the link. Check `/` and `/ar` at the same width.
+
+   Undo both edits when you finish.
 
 ## Using an AI agent
 
